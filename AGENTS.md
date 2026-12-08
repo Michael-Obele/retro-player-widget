@@ -48,7 +48,8 @@ Debug installs kill the app process, so every adb-driven scenario restarts the f
 - `.github/workflows/android.yml` runs on every push, on PRs and on dispatch: unit tests,
   then `assembleRelease`, then uploads the APK artifact (signed when the secrets exist).
 - `.github/workflows/release-please.yml` runs on `main`: opens/updates the release PR, tags
-  `vX.Y.Z` and writes `CHANGELOG.md`.
+  `vX.Y.Z`, writes `CHANGELOG.md`, and when a release is cut it also builds the signed APK
+  and attaches it to the GitHub Release as `retro-player-<version>.apk`.
 - Versioning: `version.txt` is the single source of truth. Gradle derives `versionName` from
   it and `versionCode = major*10000 + minor*100 + patch`. Never hardcode versions in Gradle.
 - Bump rule (release-please, pre-1.0 config): every releasable commit is a PATCH, a commit
