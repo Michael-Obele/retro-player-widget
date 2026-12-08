@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">B-Sider</string>
+    <string name="main_title">B-Sider rebuild</string>
+    <string name="main_subtitle">A cassette now-playing widget for Android. The plan lives in plan/.</string>
+    <string name="grant_access">Grant notification access</string>
+    <string name="main_footer">Start with M0 in plan/milestones.md</string>
+    <string name="widget_label">B-Sider widget</string>
+    <string name="widget_stub_title">Nothing playing</string>
+    <string name="widget_stub_artist">Open a music app to start the tape</string>
+</resources>
