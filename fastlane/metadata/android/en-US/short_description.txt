@@ -1,0 +1,1 @@
+A cassette now-playing widget that spins while your music plays

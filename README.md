@@ -1,28 +1,43 @@
-# B-Sider rebuild: working folder
+# Retro Player Widget
 
-This is the standalone working repo for the B-Sider rebuild, kept next to AI-Plans in `~/Documents/GitHub/b-sider-rebuild`. The plan was copied here from `AI-Plans/plans/b-sider-rebuild/` and extended.
+A cassette "now playing" widget for Android. It does not play music - it watches
+whatever player is already playing through notification access, draws the cassette
+as a home-screen widget, and sends play, pause, next and previous back to that player.
 
-## Layout
+- Spinning reels and a progress bar that follow the track
+- Track and artist on a paper label, album art as a sticker on the deck
+- Full and wide widget sizes
+- No internet permission, no analytics, nothing leaves your device
 
-| Path | What it is |
-| --- | --- |
-| [plan/](./plan/README.md) | The complete plan, copied from `AI-Plans/plans/b-sider-rebuild/` and extended with implementation notes and design improvements |
-| `android/` | The Kotlin Android project, scaffolded and ready for M1 and M2 |
+## Build and run
 
-## Start here
-
-1. Read [plan/README.md](./plan/README.md) for the summary.
-2. Read [plan/implementation-notes.md](./plan/implementation-notes.md) for the code concepts you will meet first.
-3. Read [plan/design-improvements.md](./plan/design-improvements.md) for where the rebuild is better than the original on purpose.
-4. Open `android/` in Android Studio and run the app, or use the commands below.
-
-## Commands
+The app lives in [`android/`](./android).
 
 ```bash
 cd android
-./gradlew assembleDebug
+./gradlew test assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb shell am start -n com.michaelobele.bsider/.ui.MainActivity
 ```
 
-The Android SDK is at `/home/node/Android/Sdk`, the JDK at `/opt/android-studio/jbr`, and the Gradle 8.14.3 distribution is already cached, so the wrapper should not need to download anything.
+Grant notification access when the app asks (it is the gateway permission for
+reading media sessions), then add the widget from your home screen.
+
+Release builds are signed when `android/keystore.properties` (or the
+`ANDROID_KEYSTORE_*` env vars) is present; otherwise they build unsigned.
+
+## Testing
+
+Unit tests cover the pure rules (`./gradlew test`). The debug build ships a fake
+media player and an in-app widget host so the whole pipeline can be exercised on
+an emulator or device without a music app. See [AGENTS.md](./AGENTS.md) for the
+adb recipes.
+
+## Versioning
+
+Versions live in [`version.txt`](./version.txt) and are bumped by
+release-please from commit messages: everything is a patch, `!` marks a minor.
+
+## License
+
+[MIT](./LICENSE)

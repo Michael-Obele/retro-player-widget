@@ -12,7 +12,7 @@ The complete plan is in [`plan/`](./plan/README.md). The app is in [`android/`](
   and pushes it into a home-screen widget through `RemoteViews`.
 - Application id: `com.michaelobele.bsider`. Never `com.dinoster.sideb` (the original).
 - GitHub repo: `Michael-Obele/retro-player-widget` (renamed from `b-sider-rebuild`; the local
-  folder keeps the old name).
+  folder was renamed to match).
 - Kotlin 2.2.20, AGP 8.13.0, minSdk 31, target/compile 36, Gradle 8.14.3 (wrapper, cached locally).
 
 ## Layout
