@@ -9,3 +9,6 @@ keystore.properties
 RELEASE-SECRETS.md
 *.jks
 *.keystore
+
+# Local planning material (kept on disk, never published)
+plan/

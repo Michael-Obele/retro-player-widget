@@ -4,15 +4,14 @@ Living notes for agents working in this repo. Update it as facts are verified, n
 
 ## What this repo is
 
-A native Android rebuild of the Retro Player cassette "now playing" widget, in Kotlin + Views.
-The complete plan is in [`plan/`](./plan/README.md). The app is in [`android/`](./android).
+A native Android cassette "now playing" widget, in Kotlin + Views.
+The complete plan is in [`plan/`](./plan/README.md) (local only, gitignored). The app is in [`android/`](./android).
 
 - The app never plays music. It observes other players through notification access
   (`NotificationListenerService` + `MediaSessionManager`), renders a cassette deck bitmap,
   and pushes it into a home-screen widget through `RemoteViews`.
-- Application id: `com.michaelobele.retroplayer`. Never `com.example.original` (the original).
-- GitHub repo: `Michael-Obele/retro-player-widget` (renamed from `retro-player-widget`; the local
-  folder was renamed to match).
+- Application id: `com.michaelobele.retroplayer`.
+- GitHub repo: `Michael-Obele/retro-player-widget`.
 - Kotlin 2.2.20, AGP 8.13.0, minSdk 31, target/compile 36, Gradle 8.14.3 (wrapper, cached locally).
 
 ## Layout

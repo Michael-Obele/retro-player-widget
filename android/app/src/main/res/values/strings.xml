@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Retro Player</string>
-    <string name="main_title">Retro Player rebuild</string>
+    <string name="main_title">Retro Player Widget</string>
     <string name="main_subtitle">A cassette now-playing widget for Android. The plan lives in plan/.</string>
     <string name="grant_access">Grant notification access</string>
     <string name="access_granted">Notification access granted</string>
