@@ -19,6 +19,10 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.FullScreenActivity"
+            android:exported="false" />
+
         <!-- The permission gateway for reading what is playing. M2 fills in the body. -->
         <service
             android:name=".media.MediaListenerService"

@@ -8,7 +8,7 @@ import android.content.res.Configuration
 import android.os.Bundle
 import android.widget.RemoteViews
 import com.michaelobele.bsider.R
-import com.michaelobele.bsider.ui.MainActivity
+import com.michaelobele.bsider.ui.FullScreenActivity
 import kotlin.math.sqrt
 
 /** Sizes in pixels for the widget bitmap, and the RemoteViews that carry it. */
@@ -58,7 +58,7 @@ fun commandPendingIntent(context: Context, widgetId: Int, command: WidgetCommand
 }
 
 fun appPendingIntent(context: Context, widgetId: Int): PendingIntent {
-    val intent = Intent(context, MainActivity::class.java).apply {
+    val intent = Intent(context, FullScreenActivity::class.java).apply {
         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
     }
     return PendingIntent.getActivity(
