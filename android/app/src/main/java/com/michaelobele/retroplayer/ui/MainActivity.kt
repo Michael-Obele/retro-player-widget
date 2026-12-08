@@ -53,6 +53,9 @@ class MainActivity : AppCompatActivity() {
             setOnClickListener { debugActivity("com.michaelobele.retroplayer.debug.WidgetHostActivity")?.let(::startActivity) }
         }
         binding.savePreview.setOnClickListener { exportPreview() }
+        binding.preview.setOnClickListener {
+            startActivity(Intent(this, FullScreenActivity::class.java))
+        }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
