@@ -1,0 +1,6 @@
+First release.
+
+- Cassette now-playing widget (full and wide)
+- Spinning reels, track label and album-art sticker
+- Play, pause, next and previous from the widget
+- No internet permission and no analytics

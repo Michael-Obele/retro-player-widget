@@ -1,0 +1,10 @@
+Retro Player Widget brings a cassette tape deck to your home screen.
+
+It does not play music. It watches whatever player is already playing (Spotify, YouTube Music, a local player) through Android's notification access, draws the cassette as a widget - spinning reels, a paper label with the track and artist, an album-art sticker - and sends play, pause, next and previous back to that player.
+
+Features
+- A cassette "now playing" widget for the home screen, in full and wide sizes
+- Spinning reels that follow the track position, and a progress bar on the label
+- Album art as a sticker on the deck
+- Play, pause, next and previous straight from the widget
+- Privacy first: no internet permission, no analytics, nothing leaves your device
