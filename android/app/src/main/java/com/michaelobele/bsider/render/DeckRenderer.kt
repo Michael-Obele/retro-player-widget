@@ -275,7 +275,7 @@ class DeckRenderer {
 
         val cy = l.window.centerY() - l.window.height() * 0.04f
         val maxPack = min(l.window.height() * 0.34f, l.window.width() * 0.15f)
-        val hub = maxPack * 0.46f
+        val hub = maxPack * 0.40f
         val minPack = hub * 1.15f
         val progress = frame.progress.coerceIn(0f, 1f)
         val leftPack = CassetteGeometry.tapePackRadius(progress, minPack, maxPack, takeUp = false)
@@ -334,12 +334,17 @@ class DeckRenderer {
 
         val pack = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
-                cx - packR * 0.3f, cy - packR * 0.3f, packR * 1.5f,
-                intArrayOf(0xFF4A3B2E.toInt(), 0xFF33281F.toInt(), 0xFF1D1712.toInt()),
-                floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP,
+                cx - packR * 0.35f, cy - packR * 0.35f, packR * 1.6f,
+                intArrayOf(0xFF5E4B38.toInt(), 0xFF3D2F23.toInt(), 0xFF211A13.toInt()),
+                floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP,
             )
         }
         c.drawCircle(cx, cy, packR, pack)
+        c.drawCircle(cx, cy, packR, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = max(1f, packR * 0.02f)
+            color = 0x40FFFFFF
+        })
 
         val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.STROKE
@@ -348,7 +353,7 @@ class DeckRenderer {
         var ringR = packR * 0.94f
         var light = true
         while (ringR > hubR * 1.05f) {
-            ring.color = if (light) 0x14FFFFFF else 0x1A000000
+            ring.color = if (light) 0x1AFFFFFF else 0x22000000
             c.drawCircle(cx, cy, ringR, ring)
             ringR -= (packR - hubR) / 9f
             light = !light
@@ -448,7 +453,7 @@ class DeckRenderer {
             headerPaint,
         )
 
-        val barArea = content.height() * 0.16f
+        val barArea = content.height() * 0.24f
         val textTop = content.top + headerPaint.textSize * 1.5f
         val textBottom = content.bottom - barArea
 
@@ -474,20 +479,6 @@ class DeckRenderer {
             content.width(), textBottom - textTop - titleHeight - content.height() * 0.04f,
             content.left, textTop + titleHeight + content.height() * 0.04f,
             maxLines = 1,
-        )
-
-        val stamp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = look.ink
-            alpha = 90
-            textSize = (content.height() * 0.08f).coerceAtLeast(6f)
-            typeface = Typeface.MONOSPACE
-        }
-        c.drawText("B-SIDER", content.left, content.bottom, stamp)
-        c.drawText(
-            "STEREO",
-            content.right - stamp.measureText("STEREO"),
-            content.bottom,
-            stamp,
         )
     }
 
@@ -584,32 +575,35 @@ class DeckRenderer {
         val left = l.label.left + pad
         val right = l.label.right - pad
         val barH = max(2f, l.unit * 0.010f)
-        val y = l.label.bottom - pad - barH
+        val barY = l.label.bottom - pad - barH
+
+        val footer = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = frame.look.ink
+            alpha = 120
+            textSize = (pad * 0.75f).coerceAtLeast(6f)
+            typeface = Typeface.MONOSPACE
+            letterSpacing = 0.08f
+        }
+        val baseline = barY - barH * 2.6f
+        val time = "${formatDuration(frame.positionMs)} / ${formatDuration(frame.durationMs)}"
+        c.drawText(time, right - footer.measureText(time), baseline, footer)
+
         val bg = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = 0x33000000 }
-        c.drawRoundRect(RectF(left, y, right, y + barH), barH / 2, barH / 2, bg)
+        c.drawRoundRect(RectF(left, barY, right, barY + barH), barH / 2, barH / 2, bg)
 
         val progress = frame.progress.coerceIn(0f, 1f)
         val fillRight = left + (right - left) * progress
         if (fillRight > left + barH) {
-            c.drawRoundRect(RectF(left, y, fillRight, y + barH), barH / 2, barH / 2, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            c.drawRoundRect(RectF(left, barY, fillRight, barY + barH), barH / 2, barH / 2, Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = frame.look.accent
             })
         }
-        c.drawCircle(fillRight, y + barH / 2, barH * 1.1f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        c.drawCircle(fillRight, barY + barH / 2, barH * 1.1f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = frame.look.accent
         })
-        c.drawCircle(fillRight, y + barH / 2, barH * 0.45f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        c.drawCircle(fillRight, barY + barH / 2, barH * 0.45f, Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = 0x66FFFFFF
         })
-
-        val time = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = frame.look.ink
-            alpha = 130
-            textSize = (l.unit * 0.035f).coerceAtLeast(7f)
-            typeface = Typeface.MONOSPACE
-        }
-        val text = "${formatDuration(frame.positionMs)} / ${formatDuration(frame.durationMs)}"
-        c.drawText(text, left, y - time.textSize * 0.35f, time)
     }
 
     private fun drawFinish(c: Canvas, l: Layout) {

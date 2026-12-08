@@ -3,3 +3,9 @@
 
 .DS_Store
 *.log
+
+# Signing material and the release-secrets worksheet stay local.
+keystore.properties
+RELEASE-SECRETS.md
+*.jks
+*.keystore
