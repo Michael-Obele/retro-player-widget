@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rpw_paper">#F2E8D5</color>
+    <color name="rpw_ink">#201D18</color>
+    <color name="rpw_accent">#FF8C33</color>
+    <color name="rpw_teal">#2E6E68</color>
+    <color name="ic_launcher_background">#F2E8D5</color>
+</resources>
