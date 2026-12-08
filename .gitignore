@@ -1,0 +1,5 @@
+# Working copy of the Retro Player rebuild. Local only, never tracked by AI-Plans.
+# The Android project has its own .gitignore under android/.
+
+.DS_Store
+*.log
