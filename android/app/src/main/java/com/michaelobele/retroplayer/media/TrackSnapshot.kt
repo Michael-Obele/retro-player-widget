@@ -51,8 +51,7 @@ data class TrackSnapshot(
                 artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)?.takeIf { it.isNotBlank() } ?: "Unknown artist",
                 album = metadata?.getString(MediaMetadata.METADATA_KEY_ALBUM).orEmpty(),
                 artwork = artwork(metadata),
-                durationMs = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION)?.takeIf { it > 0 }
-                    ?: state?.let { if (it.duration > 0) it.duration else 0L } ?: 0L,
+                durationMs = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION)?.takeIf { it > 0 } ?: 0L,
                 positionMs = state?.position ?: 0L,
                 isPlaying = state?.state == PlaybackState.STATE_PLAYING ||
                     state?.state == PlaybackState.STATE_BUFFERING,

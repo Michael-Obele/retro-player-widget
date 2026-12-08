@@ -4,8 +4,35 @@
     <string name="main_title">Retro Player rebuild</string>
     <string name="main_subtitle">A cassette now-playing widget for Android. The plan lives in plan/.</string>
     <string name="grant_access">Grant notification access</string>
+    <string name="access_granted">Notification access granted</string>
+    <string name="access_missing">Notification access is off. The widget cannot see what is playing.</string>
     <string name="main_footer">Start with M0 in plan/milestones.md</string>
     <string name="widget_label">Retro Player widget</string>
     <string name="widget_stub_title">Nothing playing</string>
     <string name="widget_stub_artist">Open a music app to start the tape</string>
+    <string name="widget_idle_title">Nothing playing</string>
+    <string name="widget_idle_artist">Open a music app to start the tape</string>
+    <string name="widget_prev">Previous track</string>
+    <string name="widget_play">Play or pause</string>
+    <string name="widget_pause">Pause</string>
+    <string name="widget_next">Next track</string>
+    <string name="widget_frame_description">Cassette for %1$s by %2$s</string>
+
+    <string name="player_none">No active player</string>
+    <string name="player_unknown">Unknown player</string>
+    <string name="track_unknown">Unknown track</string>
+    <string name="track_artist_unknown">Unknown artist</string>
+    <string name="state_playing">Playing</string>
+    <string name="state_paused">Paused</string>
+    <string name="preview_title">Preview</string>
+    <string name="preview_demo_title">Midnight Drive</string>
+    <string name="preview_demo_artist">The Cassettes</string>
+    <string name="transport_prev">Previous</string>
+    <string name="transport_play">Play / pause</string>
+    <string name="transport_next">Next</string>
+    <string name="testing_title">Testing</string>
+    <string name="open_fake_player">Open fake player</string>
+    <string name="host_widget">Host the widget here</string>
+    <string name="save_preview">Save preview PNG</string>
+    <string name="widget_hint">Add the widget from the home screen: long press, Widgets, Retro Player.</string>
 </resources>

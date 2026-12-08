@@ -3,13 +3,11 @@ package com.michaelobele.retroplayer.widget
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.Context
-import android.widget.RemoteViews
-import com.michaelobele.retroplayer.R
+import android.os.Bundle
 
 /**
- * The first widget provider (D3). M4 replaces this stub with the render and update pipeline:
- * compose a frame with the deck renderer, push it through RemoteViews, schedule the next tick
- * only while something is playing and the screen is on.
+ * The first widget provider (decision D3). It owns the Android lifecycle and hands every
+ * update to [WidgetUpdater], which renders frames and runs the tick.
  */
 class NowPlayingWidgetProvider : AppWidgetProvider() {
 
@@ -19,9 +17,30 @@ class NowPlayingWidgetProvider : AppWidgetProvider() {
         appWidgetIds: IntArray,
     ) {
         appWidgetIds.forEach { widgetId ->
-            val views = RemoteViews(context.packageName, R.layout.widget_now_playing)
-            views.setTextViewText(R.id.widget_title, context.getString(R.string.widget_stub_title))
-            appWidgetManager.updateAppWidget(widgetId, views)
+            appWidgetManager.updateAppWidget(widgetId, baseRemoteViews(context, widgetId))
         }
+        WidgetUpdater.onWidgetsChanged(context)
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        appWidgetId: Int,
+        newOptions: Bundle,
+    ) {
+        appWidgetManager.updateAppWidget(appWidgetId, baseRemoteViews(context, appWidgetId))
+        WidgetUpdater.onWidgetsChanged(context)
+    }
+
+    override fun onEnabled(context: Context) {
+        WidgetUpdater.onWidgetsChanged(context)
+    }
+
+    override fun onDisabled(context: Context) {
+        WidgetUpdater.stop()
+    }
+
+    override fun onDeleted(context: Context, appWidgetIds: IntArray) {
+        WidgetUpdater.onWidgetsChanged(context)
     }
 }
